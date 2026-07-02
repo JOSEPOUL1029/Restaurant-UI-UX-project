@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>JayRestaurant — Fine Dining, Reimagined | Dar es Salaam</title>
+<meta name="description" content="JayRestaurant is a premium fine-dining destination serving elevated seasonal cuisine. View our menu, meet our chefs, and reserve your table online.">
+<meta name="keywords" content="JayRestaurant, fine dining, restaurant reservation, best restaurant, gourmet food, chef's table">
+<meta name="author" content="JayRestaurant">
+<link rel="canonical" href="https://jayrestaurant.example.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="JayRestaurant — Fine Dining, Reimagined">
+<meta property="og:description" content="Experience delicious food like never before. Explore our menu, our chefs, and reserve your table at JayRestaurant.">
+<meta property="og:image" content="assets/images/hero-bg.jpg">
+<meta property="og:url" content="https://jayrestaurant.example.com/">
+<meta property="og:site_name" content="JayRestaurant">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JayRestaurant — Fine Dining, Reimagined">
+<meta name="twitter:description" content="Experience delicious food like never before. Reserve your table today.">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          gold: { DEFAULT: '#C59D5F', light: '#E8D9BE', deep: '#9C7A3E' },
+          ink: { DEFAULT: '#1F2937', deep: '#14110F' },
+          accent: '#F8FAFC',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['Jost', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Custom Stylesheet -->
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="font-body antialiased dm-surface">
+<!-- preloder -->
+<div id="preloader" aria-hidden="true">
+  <div class="loader-mark">JayRestaurant</div>
+</div>
+<!-- navbar -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 py-5 transition-all dm-surface" role="banner">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between" aria-label="Primary navigation">
+    <a href="#home" class="font-display text-2xl md:text-3xl font-semibold tracking-wide text-ink-deep dm-text-muted">
+      Jay<span class="text-gold italic">Restaurant</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-9 text-sm font-medium tracking-wide uppercase text-ink-deep">
+      <li><a href="#home" class="nav-link active-link py-1">Home</a></li>
+      <li><a href="#about" class="nav-link py-1">About</a></li>
+      <li><a href="#menu" class="nav-link py-1">Menu</a></li>
+      <li><a href="#chefs" class="nav-link py-1">Chefs</a></li>
+      <li><a href="#gallery" class="nav-link py-1">Gallery</a></li>
+      <li><a href="#testimonials" class="nav-link py-1">Testimonials</a></li>
+      <li><a href="#contact" class="nav-link py-1">Contact</a></li>
+    </ul>
+
+    <div class="hidden lg:flex items-center gap-4">
+      <button id="darkModeToggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition-colors duration-300">
+        <svg class="dm-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg class="dm-icon-sun w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+      <a href="#reservation" class="btn-gold px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wide">Reserve a Table</a>
+    </div>
+
+    <button id="hamburgerBtn" class="lg:hidden text-ink-deep dm-text-muted" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </nav>
+</header>
+<!-- mobile menu -->
+<div id="mobileMenu" class="fixed top-0 right-0 h-full w-[78%] max-w-sm bg-ink-deep text-accent z-50 translate-x-full transition-transform duration-500 ease-out flex flex-col px-8 py-10 gap-8 lg:hidden" aria-label="Mobile navigation">
+  <div class="flex justify-between items-center">
+    <span class="font-display text-xl italic text-gold">Menu</span>
+    <button id="darkModeToggleMobile" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full border border-gold/40 flex items-center justify-center text-gold">
+      <svg class="dm-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <svg class="dm-icon-sun w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    </button>
+  </div>
+  <ul class="flex flex-col gap-6 text-lg font-display italic">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#chefs">Chefs</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#reservation">Reservation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#reservation" class="btn-gold mt-auto text-center px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wide">Reserve a Table</a>
+</div>
+
+<main>
+<!-- hero -->
+<section id="home" class="hero-bg relative min-h-screen flex items-center justify-center text-center px-6" aria-label="Hero">
+  <div class="max-w-3xl mx-auto">
+    <p class="hero-fade-1 sprig justify-center font-display italic text-gold text-sm md:text-base mb-6 tracking-wider">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 6 9 6 13a6 6 0 0012 0c0-4-3-6-6-11z"/></svg>
+      Est. in the heart of the city
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 7 6 9 6 13a6 6 0 0012 0c0-4-3-6-6-11z"/></svg>
+    </p>
+    <h1 class="hero-fade-2 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-tight mb-6">
+      Experience Delicious Food<br class="hidden sm:block"> Like Never Before
+    </h1>
+    <p class="hero-fade-3 text-accent/80 text-base md:text-lg max-w-xl mx-auto mb-10">
+      Seasonal ingredients, open-flame technique, and a dining room built for slow evenings — JayRestaurant is where every table gets the chef's full attention.
+    </p>
+    <div class="hero-fade-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#menu" class="w-full sm:w-auto btn-gold px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wide">View Menu</a>
+      <a href="#reservation" class="w-full sm:w-auto glass text-white px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wide hover:bg-white/20 transition-colors duration-300">Book a Table</a>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-gold transition-colors" aria-label="Scroll to About section">
+    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+  </a>
+</section>
+<!-- about -->
+<section id="about" class="py-24 md:py-32 px-6 dm-surface" aria-label="About JayRestaurant">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+    <div class="reveal grid grid-cols-2 gap-4">
+      <img src="assets/images/about-interior.jpg" data-fallback="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" alt="JayRestaurant elegant dining room" loading="lazy" class="rounded-2xl w-full h-full object-cover shadow-xl mt-10">
+      <img src="assets/images/about-chef.jpg" data-fallback="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?auto=format&fit=crop&w=800&q=80" alt="JayRestaurant chef plating a dish" loading="lazy" class="rounded-2xl w-full h-full object-cover shadow-xl">
+    </div>
+
+    <div>
+      <p class="reveal sprig font-display italic text-gold text-sm mb-4">Our Story</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold mb-6 dm-text-muted">A decade of flavor, crafted with intention</h2>
+      <p class="reveal reveal-delay-1 text-gray-600 dm-text-muted leading-relaxed mb-4">
+        JayRestaurant began as a single wood-fired grill and a promise: every plate leaves the kitchen exactly as the chef imagined it. Ten years later, that promise hasn't changed — only the menu has grown richer.
+      </p>
+      <p class="reveal reveal-delay-2 text-gray-600 dm-text-muted leading-relaxed mb-10">
+        Our mission is simple — source honestly, cook with restraint, and host every guest like they're the reason the doors opened tonight. From family celebrations to first dates, we set the table for the moments that matter.
+      </p>
+
+      <div class="reveal reveal-delay-2 grid grid-cols-2 gap-5">
+        <div class="hover-lift bg-accent dm-surface-alt rounded-2xl p-6 border border-gold/20 dm-border">
+          <p class="font-display text-3xl md:text-4xl font-semibold text-gold">10+</p>
+          <p class="text-sm text-gray-500 dm-text-muted mt-1 uppercase tracking-wide">Years Experience</p>
+        </div>
+        <div class="hover-lift bg-accent dm-surface-alt rounded-2xl p-6 border border-gold/20 dm-border">
+          <p class="font-display text-3xl md:text-4xl font-semibold text-gold">5000+</p>
+          <p class="text-sm text-gray-500 dm-text-muted mt-1 uppercase tracking-wide">Happy Customers</p>
+        </div>
+        <div class="hover-lift bg-accent dm-surface-alt rounded-2xl p-6 border border-gold/20 dm-border">
+          <p class="font-display text-3xl md:text-4xl font-semibold text-gold">80+</p>
+          <p class="text-sm text-gray-500 dm-text-muted mt-1 uppercase tracking-wide">Menu Items</p>
+        </div>
+        <div class="hover-lift bg-accent dm-surface-alt rounded-2xl p-6 border border-gold/20 dm-border">
+          <p class="font-display text-3xl md:text-4xl font-semibold text-gold">15</p>
+          <p class="text-sm text-gray-500 dm-text-muted mt-1 uppercase tracking-wide">Professional Chefs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- menu -->
+<section id="menu" class="py-24 md:py-32 px-6 bg-ink-deep text-accent" aria-label="Featured Menu">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="reveal sprig justify-center font-display italic text-gold text-sm mb-4">Featured Menu</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold">Dishes worth the drive</h2>
+    </div>
+
+    <div class="reveal flex flex-wrap justify-center gap-3 md:gap-8 mb-14 text-sm uppercase tracking-wide font-medium text-accent/70">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+      <button class="filter-btn" data-filter="lunch">Lunch</button>
+      <button class="filter-btn" data-filter="dinner">Dinner</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+      <button class="filter-btn" data-filter="desserts">Desserts</button>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+      <!-- Card -->
+      <article class="menu-card reveal bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="dinner">
+        <img src="assets/images/menu-steak.jpg" data-fallback="https://images.unsplash.com/photo-1543900348-f03d06be7653?auto=format&fit=crop&w=700&q=80" alt="Grilled Steak with herb butter" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Grilled Steak</h3>
+            <span class="text-gold font-semibold">$28</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Char-grilled ribeye, herb butter, roasted root vegetables.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★★ <span class="text-accent/50">4.9</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Grilled Steak')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-1 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="dinner">
+        <img src="assets/images/menu-seafood-pasta.jpg" data-fallback="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Seafood Pasta with prawns and mussels" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Seafood Pasta</h3>
+            <span class="text-gold font-semibold">$24</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Linguine, prawns, mussels, white wine and garlic sauce.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★★ <span class="text-accent/50">4.8</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Seafood Pasta')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-2 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="lunch">
+        <img src="assets/images/menu-chicken-burger.jpg" data-fallback="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Chicken Burger with crispy fries" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Chicken Burger</h3>
+            <span class="text-gold font-semibold">$16</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Buttermilk-fried chicken, slaw, brioche bun, house sauce.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★☆ <span class="text-accent/50">4.6</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Chicken Burger')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-3 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="dinner">
+        <img src="assets/images/menu-bbq-pizza.jpg" data-fallback="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="BBQ Pizza with smoked chicken" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">BBQ Pizza</h3>
+            <span class="text-gold font-semibold">$19</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Wood-fired base, smoked chicken, BBQ glaze, red onion.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★★ <span class="text-accent/50">4.7</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: BBQ Pizza')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="lunch">
+        <img src="assets/images/menu-fresh-salad.jpg" data-fallback="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" alt="Fresh Salad with citrus dressing" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Fresh Salad</h3>
+            <span class="text-gold font-semibold">$12</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Seasonal greens, feta, candied walnuts, citrus dressing.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★☆ <span class="text-accent/50">4.5</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Fresh Salad')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-1 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="desserts">
+        <img src="assets/images/menu-chocolate-cake.jpg" data-fallback="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate Cake with ganache" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Chocolate Cake</h3>
+            <span class="text-gold font-semibold">$9</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Dark chocolate ganache, raspberry coulis, sea salt.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★★ <span class="text-accent/50">5.0</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Chocolate Cake')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-2 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="breakfast">
+        <img src="assets/images/menu-coffee.jpg" data-fallback="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Freshly brewed coffee" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Coffee</h3>
+            <span class="text-gold font-semibold">$5</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Single-origin beans, roasted in-house, pulled to order.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★★ <span class="text-accent/50">4.9</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Coffee')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card -->
+      <article class="menu-card reveal reveal-delay-3 bg-white/5 border border-white/10 rounded-2xl overflow-hidden" data-category="drinks">
+        <img src="assets/images/menu-fresh-juice.jpg" data-fallback="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=700&q=80" alt="Fresh Juice glass" loading="lazy" class="w-full h-48 object-cover">
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-display text-lg font-semibold">Fresh Juice</h3>
+            <span class="text-gold font-semibold">$7</span>
+          </div>
+          <p class="text-accent/60 text-sm mb-3">Cold-pressed seasonal fruit, no added sugar.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-gold text-sm">★★★★☆ <span class="text-accent/50">4.6</span></span>
+            <button class="text-xs uppercase tracking-wide border border-gold text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink-deep transition-colors duration-300" onclick="sendPromptSafe('Order Now: Fresh Juice')">Order Now</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<!-- chefs -->
+<section id="chefs" class="py-24 md:py-32 px-6 dm-surface" aria-label="Meet Our Chefs">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="reveal sprig justify-center font-display italic text-gold text-sm mb-4">The Kitchen</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold dm-text-muted">Meet Our Chefs</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="chef-card reveal text-center">
+        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl mb-5 border-4 border-gold/20">
+          <img src="assets/images/chef-marco.jpg" data-fallback="https://randomuser.me/api/portraits/men/32.jpg" alt="Chef Marco Alvi, Executive Chef" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-display text-lg font-semibold dm-text-muted">josepoul1029</h3>
+        <p class="text-gold text-sm mb-1">Executive Chef</p>
+        <p class="text-gray-500 dm-text-muted text-sm mb-3">14 years experience</p>
+        <div class="flex justify-center gap-3 text-gray-400 dm-text-muted">
+          <a href="#" aria-label="Marco Alvi on Instagram" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.67-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg></a>
+          <a href="#" aria-label="Marco Alvi on Facebook" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="chef-card reveal reveal-delay-1 text-center">
+        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl mb-5 border-4 border-gold/20">
+          <img src="assets/images/chef-elena.jpg" data-fallback="https://randomuser.me/api/portraits/women/44.jpg" alt="Chef Elena Rousse, Pastry Chef" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-display text-lg font-semibold dm-text-muted">Elena Rousse</h3>
+        <p class="text-gold text-sm mb-1">Pastry Chef</p>
+        <p class="text-gray-500 dm-text-muted text-sm mb-3">9 years experience</p>
+        <div class="flex justify-center gap-3 text-gray-400 dm-text-muted">
+          <a href="#" aria-label="Elena Rousse on Instagram" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.67-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg></a>
+          <a href="#" aria-label="Elena Rousse on LinkedIn" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 11.01-4.14 2.07 2.07 0 01-.01 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="chef-card reveal reveal-delay-2 text-center">
+        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl mb-5 border-4 border-gold/20">
+          <img src="assets/images/chef-daniel.jpg" data-fallback="https://randomuser.me/api/portraits/men/65.jpg" alt="Chef Daniel Cruz, Grill Master" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-display text-lg font-semibold dm-text-muted">Mkolea</h3>
+        <p class="text-gold text-sm mb-1">Grill Master</p>
+        <p class="text-gray-500 dm-text-muted text-sm mb-3">11 years experience</p>
+        <div class="flex justify-center gap-3 text-gray-400 dm-text-muted">
+          <a href="#" aria-label="Daniel Cruz on Instagram" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.67-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg></a>
+          <a href="#" aria-label="Daniel Cruz on Facebook" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="chef-card reveal reveal-delay-3 text-center">
+        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl mb-5 border-4 border-gold/20">
+          <img src="assets/images/chef-priya.jpg" data-fallback="https://randomuser.me/api/portraits/women/68.jpg" alt="Chef Priya Nandan, Sous Chef" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-display text-lg font-semibold dm-text-muted">Priya Nandan</h3>
+        <p class="text-gold text-sm mb-1">Sous Chef</p>
+        <p class="text-gray-500 dm-text-muted text-sm mb-3">7 years experience</p>
+        <div class="flex justify-center gap-3 text-gray-400 dm-text-muted">
+          <a href="#" aria-label="Priya Nandan on Instagram" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.67-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg></a>
+          <a href="#" aria-label="Priya Nandan on LinkedIn" class="hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 11.01-4.14 2.07 2.07 0 01-.01 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- gallery -->
+<section id="gallery" class="py-24 md:py-32 px-6 dm-surface" aria-label="Gallery">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="reveal sprig justify-center font-display italic text-gold text-sm mb-4">Gallery</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold dm-text-muted">A taste, before you arrive</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[180px] md:auto-rows-[220px]">
+      <div class="gallery-item reveal rounded-2xl row-span-2"><img src="assets/images/gallery-tasting-plate.jpg" data-fallback="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Chef's tasting plate" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-1 rounded-2xl"><img src="assets/images/gallery-table.jpg" data-fallback="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=700&q=80" alt="Candlelit table setting" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-2 rounded-2xl"><img src="assets/images/gallery-wine.jpg" data-fallback="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Wine pairing" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-1 rounded-2xl row-span-2"><img src="assets/images/gallery-kitchen.jpg" data-fallback="https://images.unsplash.com/photo-1556909114-44e3e70034e2?auto=format&fit=crop&w=700&q=80" alt="Open kitchen at work" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-3 rounded-2xl"><img src="assets/images/gallery-dessert.jpg" data-fallback="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Dessert plating close-up" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-2 rounded-2xl"><img src="assets/images/gallery-bar.jpg" data-fallback="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=700&q=80" alt="The bar at golden hour" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-4 rounded-2xl"><img src="assets/images/gallery-plating.jpg" data-fallback="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=80" alt="Seasonal starter plated" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+      <div class="gallery-item reveal reveal-delay-3 rounded-2xl"><img src="assets/images/gallery-outdoor.jpg" data-fallback="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=700&q=80" alt="Terrace seating in the evening" loading="lazy" class="w-full h-full object-cover rounded-2xl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-ink-deep/95 flex items-center justify-center px-6 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button id="lightboxClose" aria-label="Close preview" class="absolute top-6 right-6 text-white/70 hover:text-gold text-3xl leading-none">&times;</button>
+  <button id="lightboxPrev" aria-label="Previous image" class="absolute left-4 md:left-10 text-white/70 hover:text-gold">
+    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <figure class="max-w-3xl w-full">
+    <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl">
+    <figcaption id="lightboxCaption" class="text-center text-accent/70 text-sm mt-4"></figcaption>
+  </figure>
+  <button id="lightboxNext" aria-label="Next image" class="absolute right-4 md:right-10 text-white/70 hover:text-gold">
+    <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+<!-- testmonial -->
+<section id="testimonials" class="py-24 md:py-32 px-6 bg-ink-deep text-accent relative overflow-hidden" aria-label="Testimonials">
+  <div class="max-w-3xl mx-auto text-center relative">
+    <p class="reveal sprig justify-center font-display italic text-gold text-sm mb-4">Testimonials</p>
+    <h2 class="reveal font-display text-3xl md:text-5xl font-semibold mb-14">What our guests say</h2>
+
+    <div class="relative min-h-[260px]">
+
+      <div class="testimonial-slide relative opacity-100">
+        <p class="text-gold text-lg mb-4">★★★★★</p>
+        <p class="font-display italic text-xl md:text-2xl leading-relaxed mb-8">"The best steak I've had outside of a Michelin restaurant. Service felt personal, not scripted — they remembered our anniversary from the booking note."</p>
+        <div class="flex items-center justify-center gap-3">
+          <img src="assets/images/testimonial-grace.jpg" data-fallback="https://randomuser.me/api/portraits/women/21.jpg" alt="Grace M." loading="lazy" class="w-12 h-12 rounded-full object-cover">
+          <div class="text-left">
+            <p class="font-semibold">Grace M.</p>
+            <p class="text-accent/50 text-sm">Dar es Salaam</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-slide absolute inset-0 opacity-0 pointer-events-none">
+        <p class="text-gold text-lg mb-4">★★★★★</p>
+        <p class="font-display italic text-xl md:text-2xl leading-relaxed mb-8">"We brought the whole family for a Sunday lunch and every single plate came out exactly on time. The kids' pizza disappeared in minutes."</p>
+        <div class="flex items-center justify-center gap-3">
+          <img src="assets/images/testimonial-thomas.jpg" data-fallback="https://randomuser.me/api/portraits/men/54.jpg" alt="Thomas K." loading="lazy" class="w-12 h-12 rounded-full object-cover">
+          <div class="text-left">
+            <p class="font-semibold">Thomas K.</p>
+            <p class="text-accent/50 text-sm">Regular guest</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-slide absolute inset-0 opacity-0 pointer-events-none">
+        <p class="text-gold text-lg mb-4">★★★★★</p>
+        <p class="font-display italic text-xl md:text-2xl leading-relaxed mb-8">"As tourists we took a chance on a place with no English menu online — best decision of the trip. The chocolate cake alone is worth the visit."</p>
+        <div class="flex items-center justify-center gap-3">
+          <img src="assets/images/testimonial-aiko.jpg" data-fallback="https://randomuser.me/api/portraits/women/65.jpg" alt="Aiko S." loading="lazy" class="w-12 h-12 rounded-full object-cover">
+          <div class="text-left">
+            <p class="font-semibold">Aiko S.</p>
+            <p class="text-accent/50 text-sm">Visiting from Tokyo</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex justify-center gap-2 mt-10">
+      <button class="testimonial-dot w-6 h-2 rounded-full bg-[var(--gold)] transition-all duration-300" aria-label="Show testimonial 1"></button>
+      <button class="testimonial-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300" aria-label="Show testimonial 2"></button>
+      <button class="testimonial-dot w-2 h-2 rounded-full bg-gray-300 transition-all duration-300" aria-label="Show testimonial 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- reservation -->
+<section id="reservation" class="py-24 md:py-32 px-6 dm-surface" aria-label="Table Reservation">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="reveal sprig justify-center font-display italic text-gold text-sm mb-4">Reservation</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold dm-text-muted">Book your table</h2>
+      <p class="reveal reveal-delay-1 text-gray-500 dm-text-muted mt-4">Tell us when — we'll have the table ready and the kitchen briefed.</p>
+    </div>
+
+    <div class="reveal reveal-delay-1 relative bg-accent dm-surface-alt rounded-3xl border border-gold/20 dm-border shadow-xl p-6 md:p-12">
+
+      <form id="reservationForm" class="grid md:grid-cols-2 gap-6" novalidate>
+        <div>
+          <label for="resName" class="block text-sm font-medium mb-2 dm-text-muted">Full Name</label>
+          <input type="text" id="resName" name="name" required placeholder="Joseph Paul" class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please enter your full name.</p>
+        </div>
+
+        <div>
+          <label for="resEmail" class="block text-sm font-medium mb-2 dm-text-muted">Email</label>
+          <input type="email" id="resEmail" name="email" required placeholder="josepoul1029@email.com" class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please enter a valid email.</p>
+        </div>
+
+        <div>
+          <label for="resPhone" class="block text-sm font-medium mb-2 dm-text-muted">Phone Number</label>
+          <input type="tel" id="resPhone" name="phone" required placeholder="0780 465 170" class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please enter a valid phone number.</p>
+        </div>
+
+        <div>
+          <label for="resGuests" class="block text-sm font-medium mb-2 dm-text-muted">Number of Guests</label>
+          <select id="resGuests" name="guests" required class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+            <option value="">Select</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please select a number of guests.</p>
+        </div>
+
+        <div>
+          <label for="resDate" class="block text-sm font-medium mb-2 dm-text-muted">Date</label>
+          <input type="date" id="resDate" name="date" required class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please select a date.</p>
+        </div>
+
+        <div>
+          <label for="resTime" class="block text-sm font-medium mb-2 dm-text-muted">Time</label>
+          <input type="time" id="resTime" name="time" required class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300">
+          <p class="field-error hidden text-red-500 text-xs mt-1">Please select a time.</p>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="resNote" class="block text-sm font-medium mb-2 dm-text-muted">Special Request <span class="text-gray-400 font-normal">(optional)</span></label>
+          <textarea id="resNote" name="note" rows="4" placeholder="Window seat, dietary needs, celebration details..." class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white dm-surface focus:outline-none focus:ring-2 focus:ring-gold transition-shadow duration-300"></textarea>
+        </div>
+
+        <div class="md:col-span-2">
+          <button type="submit" class="btn-gold w-full py-4 rounded-xl font-semibold uppercase tracking-wide text-sm">Confirm Reservation</button>
+        </div>
+      </form>
+
+      <div id="formSuccess" class="hidden flex-col items-center justify-center text-center py-10">
+        <div class="w-16 h-16 rounded-full bg-gold/15 flex items-center justify-center mb-5">
+          <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold mb-2 dm-text-muted">Reservation received</h3>
+        <p class="text-gray-500 dm-text-muted max-w-sm">We'll confirm your table by phone or email shortly. Thank you for choosing JayRestaurant.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- contact + map -->
+<section id="contact" class="py-24 md:py-32 px-6 bg-ink-deep text-accent" aria-label="Contact Us">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+
+    <div>
+      <p class="reveal sprig font-display italic text-gold text-sm mb-4">Contact</p>
+      <h2 class="reveal font-display text-3xl md:text-5xl font-semibold mb-10">Come see us</h2>
+
+      <ul class="space-y-6">
+        <li class="reveal flex items-start gap-4">
+          <span class="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center text-gold flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.98.8l1.06 5.3a1 1 0 01-.54 1.1L7.1 11.5a11 11 0 006.4 6.4l1.3-1.68a1 1 0 011.1-.54l5.3 1.06a1 1 0 01.8.98V21a2 2 0 01-2 2h-1C10.28 23 1 13.72 1 2V5z"/></svg>
+          </span>
+          <div>
+            <p class="font-semibold">Phone</p>
+            <a href="tel:+780465170" class="text-accent/70 hover:text-gold transition-colors">0780 465 170</a>
+          </div>
+        </li>
+        <li class="reveal reveal-delay-1 flex items-start gap-4">
+          <span class="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center text-gold flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </span>
+          <div>
+            <p class="font-semibold">Email</p>
+            <a href="mailto:josepoul1029@gmail.com" class="text-accent/70 hover:text-gold transition-colors">josepoul1029@gmail.com</a>
+          </div>
+        </li>
+        <li class="reveal reveal-delay-2 flex items-start gap-4">
+          <span class="w-11 h-11 rounded-full bg-gold/15 flex items-center justify-center text-gold flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div>
+            <p class="font-semibold">Business Hours</p>
+            <p class="text-accent/70">Monday – Sunday · 8:00 AM – 11:00 PM</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal reveal-delay-2 rounded-3xl overflow-hidden shadow-2xl h-80 lg:h-full min-h-[320px]">
+      <iframe
+        title="JayRestaurant location on Google Maps"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63373.16!2d39.2083!3d-6.7924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDcnMzIuNyJTIDM5wrAxMic1MC4wIkU!5e0!3m2!1sen!2stz!4v1700000000000"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full grayscale hover:grayscale-0 transition-all duration-500"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- footer -->
+<footer class="dm-surface-alt bg-ink-deep text-accent/80 pt-20 pb-8 px-6" role="contentinfo">
+  <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+
+    <div>
+      <p class="font-display text-2xl font-semibold text-white mb-4">Jay<span class="text-gold italic">Restaurant</span></p>
+      <p class="text-accent/50 text-sm leading-relaxed">Fine dining, built around fire, seasonality, and a table that's always yours for the evening.</p>
+    </div>
+
+    <div>
+      <p class="text-white font-semibold mb-4 uppercase text-sm tracking-wide">Quick Links</p>
+      <ul class="space-y-3 text-sm text-accent/60">
+        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+        <li><a href="#about" class="hover:text-gold transition-colors">About</a></li>
+        <li><a href="#menu" class="hover:text-gold transition-colors">Menu</a></li>
+        <li><a href="#gallery" class="hover:text-gold transition-colors">Gallery</a></li>
+        <li><a href="#reservation" class="hover:text-gold transition-colors">Reservation</a></li>
+        <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-white font-semibold mb-4 uppercase text-sm tracking-wide">Get in Touch</p>
+      <ul class="space-y-3 text-sm text-accent/60">
+        <li>0780 465 170</li>
+        <li>josepoul1029@gmail.com</li>
+        <li>Monday – Sunday, 8AM – 11PM</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-white font-semibold mb-4 uppercase text-sm tracking-wide">Follow Us</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://wa.me/780465170" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2z"/></svg>
+        </a>
+        <a href="mailto:josepoul1029@gmail.com" aria-label="Gmail" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.67-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1018.16 12 6.16 6.16 0 0012 5.84zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 11-1.44-1.44 1.44 1.44 0 011.44 1.44z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 11.01-4.14 2.07 2.07 0 01-.01 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="https://youtube.com/@josepoul1029" aria-label="YouTube" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-gold hover:text-ink-deep hover:border-gold transition-colors duration-300">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3 3 0 00-2.11-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.39.56A3 3 0 00.5 6.19 31 31 0 000 12a31 31 0 00.5 5.81 3 3 0 002.11 2.13c1.89.56 9.39.56 9.39.56s7.5 0 9.39-.56a3 3 0 002.11-2.13A31 31 0 0024 12a31 31 0 00-.5-5.81zM9.6 15.6V8.4L15.8 12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto border-t border-white/10 pt-6 text-center text-xs text-accent/40">
+    © <span id="currentYear">2026</span> JayRestaurant. All Rights Reserved.
+  </div>
+</footer>
+
+<!-- scroll top -->
+<button id="scrollTopBtn" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full btn-gold flex items-center justify-center shadow-lg">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // Safe wrapper in case sendPrompt (chat-embed helper) isn't defined in a plain browser context.
+  function sendPromptSafe(text) {
+    if (typeof sendPrompt === 'function') {
+      sendPrompt(text);
+    } else {
+      alert('Thanks! "' + text + '" has been noted. Our team will reach out to confirm your order.');
+    }
+  }
+</script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
